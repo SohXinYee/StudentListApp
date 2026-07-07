@@ -5,7 +5,6 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-   
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="/">Student List App</a>
@@ -28,17 +27,33 @@
                     <th>Student Image</th>
                     <th>Date of Birth</th>
                     <th>Contact</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
                 </tr>
             </thead>
             <tbody>
                 <% students.forEach(student => { %>
                 <tr>
-                    <td><%= student.name %></td>
                     <td>
-                        <img src="<%= student.image %>" alt="<%= student.name %>" width="80" height="80" style="object-fit: cover; border-radius: 50%;">
+                        <a href="/student/<%= student.studentid %>">
+                            <%= student.name %>
+                        </a>
+                    </td>
+                    <td>
+                        <img src="/images/<%= student.image %>" alt="<%= student.name %>" width="80" height="80" style="object-fit: cover; border-radius: 50%;">
                     </td>
                     <td><%= new Date(student.dob).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></td>
                     <td><%= student.contact %></td>
+                    <td>
+                        <a href="/editStudent/<%= student.studentid %>" class="btn btn-sm btn-primary">Edit</a>
+                    </td>
+                    <td>
+                        <a href="/deleteStudent/<%= student.studentid %>" 
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this student?');">
+                            Delete
+                        </a>
+                    </td>
                 </tr>
                 <% }) %>
             </tbody>
